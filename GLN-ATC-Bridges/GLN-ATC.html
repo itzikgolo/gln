@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>זמני חזרה, אפסים ושתי הרגליים | השוואת GLn ו־OpenAI</title>
+<style>
+:root{--ink:#152e35;--paper:#f7f6f0;--soft:#536865;--green:#006454;--rule:#c8d6ce;--gold:#86521c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 system-ui,-apple-system,"Arial",sans-serif}main{margin:auto;width:min(100% - 36px,790px);padding:20px 0 46px}header{border-top:3px solid var(--green);padding-top:11px;margin-bottom:24px}header>div{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:.78em}
+h1,h2,h3,p{margin:0 0 .8em}h1{font-size:clamp(2.05rem,6vw,3.5rem);line-height:1.13;letter-spacing:-.035em;margin:21px 0 13px}h2{font-size:clamp(1.38rem,4vw,1.78rem);line-height:1.27;letter-spacing:-.025em;margin-top:4px}h3{font-size:1.08em}strong{font-weight:700}section{border-top:1px solid var(--rule);padding:25px 0 14px}.lead{font-size:1.08em;line-height:1.6}.k{font-weight:650;font-size:.82em;color:var(--green);margin-bottom:7px}.gold{color:var(--gold)}a{color:var(--green);text-underline-offset:3px}
+.eq,.math{direction:ltr;unicode-bidi:isolate;font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}.eq{text-align:center;display:block;overflow:auto;padding:13px 8px;background:#e7eeea;border-radius:7px;font-size:clamp(1.03rem,3.7vw,1.3rem);line-height:1.55;margin:15px 0 18px}.math{white-space:nowrap}sub,sup{line-height:0}.eq sub{font-size:.7em}.control{border-block:1px solid var(--rule);padding:5px 0;margin:12px 0 19px}.control>div{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;padding:10px 0;gap:12px;font-size:.96em}.control>div+div{border-top:1px solid var(--rule)}.control .math{justify-self:start;font-size:1.12em}small,footer{font-size:.83em;line-height:1.6;color:var(--soft)}footer{border-top:2px solid var(--green);padding-top:15px}details{margin:15px 0;padding:12px 15px;background:#fbfbf7;border:1px solid var(--rule);border-radius:6px}summary{font-weight:650;cursor:pointer}details[open] summary{margin-bottom:1em}details p:last-child{margin-bottom:0}.sources{display:flex;flex-wrap:wrap;gap:8px 18px;margin:15px 0 0;font-size:.9em}bdi{unicode-bidi:isolate}p{overflow-wrap:break-word} @media(max-width:480px){body{font-size:17px}main{width:calc(100% - 32px)}details{padding:10px}.control>div{grid-template-columns:auto 1fr}.control .math{font-size:1.02em}}@media print{body{background:white;font-size:12pt}section{padding:14px 0}h2,summary{break-after:avoid}.control,.eq{break-inside:avoid}}
+</style></head><body><main>
+<header><div><span>בס״ד</span><span>הערת מחקר · 1 בינואר 2027</span></div>
+<h1>מתי פרובניוס חוזר?</h1>
+<p class="lead">במאמר הראשון של OpenAI, הזמן מעל ראשוני <span class="math">p</span> נע על מעגל שאורך מחזורו <span class="math">log p</span>. ב־<bdi>gln</bdi> אפשר למדוד את השגיאה שנותרת אחרי הזזת זמן. הוכחנו שבתנאים שלהלן השגיאה מזהה בדיוק מתי מתקרבים לזמן חזרה.</p>
+</header>
+<section><div class="k">דיון 289 · הוכחה ב־Lean</div><h2>כיצד מזהים חזרה בקירוב</h2>
+<p>נבחר אובייקט ממשפחת התטא של <bdi>gln</bdi>. לכל ראשוני נזיז אותו במספר כלשהו של מחזורים שלמים ונוסיף סטייה <span class="math">δ<sub>p</sub></span>. מספר המחזורים יכול לגדול בלי גבול. נדרוש שהסטיות יישארו חסומות ושהעובי שבו מודדים יהיה חיובי ולכל היותר 1.</p>
+<div class="eq">τ<sub>p</sub> = j<sub>p</sub> log p + δ<sub>p</sub><br>D<sub>p</sub>(τ<sub>p</sub>) → 0 &nbsp; ⇔ &nbsp; δ<sub>p</sub> → 0</div>
+<p>כאן <span class="math">D<sub>p</sub></span> הוא המרחק המקומי בין האובייקט המקורי לאובייקט המוזז. הגבול נלקח כאשר הראשוניים גדלים. עבור כל סף שגיאה מותר להוציא מהבדיקה מספר סופי של ראשוניים.</p>
+<div class="control"><div><span class="math">p log p + 1/log p</span><span>האובייקט זז בכל פעם, והפגם שואף לאפס.</span></div><div><span class="math">p log p + 1</span><span>הפגם נשאר מעל חסם חיובי בכל עובי חיובי, לכל ראשוני גדול מספיק.</span></div></div>
+<p><strong>מה נוסף על התוצאה הקודמת?</strong> החסם הקודם הבטיח פגם קטן בכפולות של המחזור. כעת יש גם כיוון הפוך בחלונות חסומים סביב הכפולות. לכל הזזה קבועה שאינה אפס יש חסם חיובי אחיד, אפילו בעובי <span class="math">1/p²</span>.</p>
+<details open><summary>הצעד שמאפשר את החסם התחתון</summary>
+<p>אי־שוויון ליוביל ב־<bdi>gln</bdi> משווה בין המרחק הגלובלי למקומי. כשעובי המדידה זעיר, החלוקה בעובי עלולה לתת שגיאה גדולה. כדי להתגבר על כך מזיזים את שני הזמנים לאחור באותו מספר מחזורים.</p>
+<p>המרחק הגלובלי נשמר. חסם הגובה ועובי העזר מוכפלים באותו גורם <span class="math">p<sup>−m</sup></span>, שמתבטל בחלוקה. בוחרים את <span class="math">m</span> כך שעובי העזר יהיה לכל היותר העובי המבוקש. המונוטוניות מעבירה את החסם למדידה המקורית.</p>
+<p>אם <span class="math">s,t</span> הם זמני הבסיס, <span class="math">d</span> המרחק הגלובלי ביניהם ו־<span class="math">D</span> המרחק המקומי אחרי תוספת מחזורים, מקבלים לכל <span class="math">h &gt; 0</span> קבוע ולכל ראשוני גדול מספיק</p>
+<div class="eq">D ≥ d − 2Ch − B(1 + e<sup>|s−t|</sup>)/(h log p)</div>
+<p>הקבועים <span class="math">B,C</span> שייכים למשפחה. קודם בוחרים <span class="math">h</span> קטן, ואז מגדילים את הראשוני. אין כאן טענה לקצב התכנסות אחיד כאשר משנים את <span class="math">h</span> עם הראשוני.</p>
+</details>
+<p><strong>גבולות ההשוואה.</strong> מדובר בשקילות של מבחני התכנסות אצל משפחת התטא, בחלונות חסומים של זמן ממשי. זיהוי המרחבים עצמם או של כל המחזור דורש טיעון נוסף.</p>
+</section>
+<section><div class="k">דיון 290 · סעיף 3 · הוכחה ב־Lean בהנחות מפורשות</div><h2>שתי הזזות בלתי תלויות</h2>
+<p>על מכפלה עם שתי פעולות הזמן הנדרשות, ובהינתן שיכון מתאים של משפחת התטא, בנינו אובייקט עם שני רכיבים מסומנים. כל הזזה שאינה אפס מזיזה אותו. הפגם הכולל הוא סכום הפגמים של שני הרכיבים, ולכן הוא שואף לאפס אם ורק אם שתי הסטיות שואפות לאפס, באותם תנאי חסימות ועובי כמו בדיון 289.</p>
+<p>אפשר לשחזר את שתי הקואורדינטות מן האובייקט ולמדוד את הפגם בשדה הבסיס. שאלת בניית הגובה על כל המכפלה, סעיף 2, נותרה פתוחה.</p></section>
+<section><div class="k">תנאי רימן · שקילות מותנית שהוכחה ב־Lean</div><h2>אפסים של שתי גרסאות של אותה פונקציה</h2>
+<p>OpenAI מנסחת את התנאי באמצעות פונקציית <span class="math">L</span> אחרי השמטת מספר סופי של גורמים מקומיים. ב־<bdi>gln</bdi> בוחנים פונקציה שלמה <span class="math">E</span> לאחר השלמה וביטול הקטבים. נסמן את הגורם המחבר ביניהן ב־<span class="math">H</span>.</p>
+<div class="eq">ord<sub>s</sub> E = ord<sub>s</sub> H + ord<sub>s</sub> L</div>
+<p>כשמכפלות אוילר תואמות בחצי המישור הימני, <span class="math">E</span> אינה מתאפסת מחוץ לרצועה הפתוחה, ו־<span class="math">H</span> מקיים את תנאי ההמשך והסדרים שבמסמך המצורף, שני תנאי מיקום האפסים שקולים. אפס פשוט של גורם ההשלמה על הישר <span class="math">Re(s)=1</span> מתאים לקוטב פשוט של <span class="math">L</span>.</p>
+<p>נותר לזהות את ההצגות והגורמים בכל משפחה. ההוכחה אינה מעבירה את כל תכנית לנגלנדס או את משוואת הפונקציה בין שני הפרויקטים.</p></section>
+<section><div class="k gold">דיון 277 · הוכחה מוצעת לביקורת</div><h2>הרחבה לשדות גלואה</h2>
+<p>השאלה היא אם שתי הרגליים יוצרות בדיוק את פונקציות הרגליים שפעולת איברי הנורמה 1 משאירה קבועות. בטיעון הקיים מניחים מקום אינסופי יחיד. ההרחבה המוצעת מכסה שדות גלואה מעל הרציונליים, ובכלל זה שדות ריבועיים ממשיים עם שני מקומות אינסופיים.</p>
+<p>הרעיון הוא לאגד את כל הצמודים במכפלה אחת עם קואורדינטות מסומנות ולהפעיל את משפט צ׳בוטרב פעם אחת. מתקבל אותו עד לכל הרכיבים. לאחר מכן אפשר לבחור את הרכיב שמבטל את ההצמדה.</p>
+<p>השלבים המופשטים של החבורות, המכפלה והעברת הקביעות עברו ב־Lean. החיבור המלא לקוד של <bdi>gln</bdi> מפורט בהוכחה כתובה שעדיין דורשת ביקורת. המקרה שאינו גלואה נותר פתוח.</p></section>
+<footer><strong>מצב האימות</strong><p>הבדיקה כללה 13 קובצי הוכחה ו־99 קובצי תלות של gln בגרסה <bdi>9924a353</bdi>. קובצי התלות נבנו בשלוש קבוצות עם התאמות מקומיות לכללי פישוט. ב־27 בדיקות של תלויות לוגיות הופיעו רק אקסיומות Lean המקובלות. המשפט הראשי מניח את סביבת העבודה של gln, את הנחת התפלגות הראשוניים שלה ואת משפחת התטא. המחקר נכתב בסיוע בינה מלאכותית ומובא לביקורת.</p>
+<nav class="sources"><a href="https://github.com/constantterm/gln/issues/289">דיון 289</a><a href="https://github.com/constantterm/gln/issues/290">דיון 290</a><a href="https://github.com/constantterm/gln/issues/277">דיון 277</a><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L25429-L25447">המחזור במאמר I</a><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/GrandRiemannHypothesis.lean">נוסח OpenAI</a><a href="https://github.com/constantterm/gln/blob/9924a353/Challenge.lean#L23629-L23640">נוסח gln</a></nav></footer>
+</main></body></html>
